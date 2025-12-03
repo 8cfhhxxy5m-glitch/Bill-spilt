@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>分帳 · 日式極簡</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f5f5f1;
+      --paper: #ffffff;
+      --ink: #222222;
+      --muted: #9b9b9b;
+      --line: #e4e4dd;
+      --accent: #5d7fa3;
+      --accent-soft: #edf2f7;
+      --danger: #c75b5b;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #f8f8f5 0, #f2f2ef 60%, #ecebe7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+      padding: 18px 14px 20px;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        padding: 20px 22px 24px;
+      }
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    header .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    header h1 {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    header small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge-round {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #dde5f0;
+      white-space: nowrap;
+    }
+
+    main {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 880px) {
+      main {
+        grid-template-columns: minmax(0, 280px) minmax(0, 1.6fr);
+        align-items: start;
+      }
+    }
+
+    .section {
+      background: #fdfdfb;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 10px 10px 8px;
+    }
+
+    .section + .section {
+      margin-top: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #444;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      background: #f9f9f4;
+      outline: none;
+      transition: border 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(93, 127, 163, 0.2);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f7f7f3;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #444;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      text-align: center;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f0f0ea;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: #ebf1f8;
+      color: #2d4c6f;
+    }
+
+    .btn-primary:hover {
+      background: #dde7f3;
+    }
+
+    .btn-danger {
+      border-color: transparent;
+      background: #f9e3e3;
+      color: #8c3b3b;
+    }
+
+    .btn-danger:hover {
+      background: #f4d3d3;
+    }
+
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .group-item {
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 6px 7px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafaf6;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .group-item span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-item small {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .group-item.active {
+      border-color: #d0d9e7;
+      background: #edf1f7;
+    }
+
+    .group-empty {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 0 4px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f3f3ee;
+      color: #555;
+    }
+
+    .member-list {
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 4px;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #f9f9f4;
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0 4px;
+      color: #b1b1aa;
+    }
+
+    .icon-btn:hover {
+      color: #7b7b73;
+    }
+
+    .icon-btn.danger {
+      color: #c28a8a;
+    }
+
+    .icon-btn.danger:hover {
+      color: #8e5656;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      background: #f3f3ee;
+      color: #555;
+    }
+
+    .chip.selected {
+      background: #dde6f3;
+      color: #264768;
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      margin-left: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      color: #999;
+    }
+
+    .chip button:hover {
+      color: #666;
+    }
+
+    .table-wrap {
+      max-height: 210px;
+      overflow-y: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fdfdfb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #ecece4;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      background: #fafaf6;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #fafaf6;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f3f3ee;
+      color: #555;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e3e3dc;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-name {
+      font-weight: 500;
+    }
+
+    .summary-right {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .summary-right div + div {
+      margin-top: 1px;
+    }
+
+    .text-pos {
+      color: #2c6b4c;
+    }
+
+    .text-neg {
+      color: #b84848;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .muted-box {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 4px 2px;
+      line-height: 1.5;
+    }
+
+    .small {
+      font-size: 11px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-block">
+        <h1>分帳 · 日式</h1>
+        <small>簡單記錄 · 看見誰多付、誰該補</small>
+      </div>
+      <div class="badge-round">群組分帳 / 手機友善</div>
+    </header>
+
+    <main>
+      <!-- 左側：群組、成員 -->
+      <section>
+        <div class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">群組</div>
+              <div class="section-sub">旅行 / 聚餐 / 室友</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom:4px;">
+            <div>
+              <label>新群組名稱</label>
+              <input type="text" id="groupNameInput" placeholder="例如：日本旅行、公司聚餐" />
+            </div>
+            <div style="align-self:flex-end; flex:0 0 auto;">
+              <button class="btn btn-primary" id="addGroupBtn">新增</button>
+            </div>
+          </div>
+
+          <div id="groupList" class="group-list"></div>
+          <div id="groupEmpty" class="group-empty">尚未建立群組。</div>
+        </div>
+
+        <div class="section" style="margin-top:8px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title">成員</div>
+              <div class="section-sub" id="memberSectionSub">請先選擇群組</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom:6px;">
+            <div>
+              <label>成員名稱</label>
+              <input type="text" id="memberNameInput" placeholder="例如：小明、小美" />
+            </div>
+            <div style="align-self:flex-end; flex:0 0 auto;">
+              <button class="btn" id="addMemberBtn">加入</button>
+            </div>
+          </div>
+
+          <div id="memberList" class="member-list"></div>
+          <div class="hint">成員會用在「誰付款」與「誰一起分攤」中。</div>
+        </div>
+      </section>
+
+      <!-- 右側：消費 & 結果 -->
+      <section>
+        <div class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">消費紀錄</div>
+              <div class="section-sub">輸入金額、付款人與參與成員</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>品項</label>
+              <input type="text" id="expenseTitleInput" placeholder="例如：晚餐、車票、住宿" />
+            </div>
+            <div style="flex:0 0 90px;">
+              <label>金額</label>
+              <input type="number" id="expenseAmountInput" min="0" inputmode="decimal" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>付款人</label>
+              <select id="expensePayerSelect">
+                <option value="">選擇成員</option>
+              </select>
+            </div>
+            <div>
+              <label>一起分攤</label>
+              <div id="participantsChips" class="chip-row"></div>
+              <div class="small" style="margin-top:2px; color:var(--muted);">
+                點選成員作為這筆支出的參與者。
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            <button class="btn btn-primary" id="addExpenseBtn">新增消費</button>
+          </div>
+
+          <div class="table-wrap" style="margin-top:8px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32%;">品項</th>
+                  <th style="width:18%;">金額</th>
+                  <th style="width:18%;">付款人</th>
+                  <th>分攤</th>
+                  <th style="width:10%;"></th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="muted-box">
+            提示：一筆支出可以多人一起分攤，系統會自動用金額 ÷ 人數 計算各自份額。
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:8px;">
+          <div class="section-header">
+            <div>
+              <div class="section-title">結算結果</div>
+              <div class="section-sub">誰多付、誰該補，簡單一眼看懂</div>
+            </div>
+          </div>
+
+          <ul id="summaryList" class="summary-list"></ul>
+          <div class="hint">
+            正數：別人應該給他錢。<br />
+            負數：他應該補給別人。<br />
+            （此處只顯示每個人的「淨額」，實際互相轉帳可以再自行安排。）
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 簡單狀態存在 localStorage 方便你下次打開
+    const STORAGE_KEY = 'jp_split_bill_state_v1';
+
+    const state = {
+      groups: [],
+      activeGroupId: null,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.groups)) {
+          state.groups = saved.groups;
+          state.activeGroupId = saved.activeGroupId || null;
+        }
+      } catch (e) {
+        console.warn('load error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('save error:', e);
+      }
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getActiveGroup() {
+      return state.groups.find(g => g.id === state.activeGroupId) || null;
+    }
+
+    // DOM
+    const groupNameInput = document.getElementById('groupNameInput');
+    const addGroupBtn = document.getElementById('addGroupBtn');
+    const groupListEl = document.getElementById('groupList');
+    const groupEmptyEl = document.getElementById('groupEmpty');
+
+    const memberSectionSub = document.getElementById('memberSectionSub');
+    const memberNameInput = document.getElementById('memberNameInput');
+    const addMemberBtn = document.getElementById('addMemberBtn');
+    const memberListEl = document.getElementById('memberList');
+
+    const expenseTitleInput = document.getElementById('expenseTitleInput');
+    const expenseAmountInput = document.getElementById('expenseAmountInput');
+    const expensePayerSelect = document.getElementById('expensePayerSelect');
+    const participantsChips = document.getElementById('participantsChips');
+    const addExpenseBtn = document.getElementById('addExpenseBtn');
+    const expenseTableBody = document.getElementById('expenseTableBody');
+    const summaryList = document.getElementById('summaryList');
+
+    // Render functions
+    function renderGroups() {
+      groupListEl.innerHTML = '';
+      if (state.groups.length === 0) {
+        groupEmptyEl.style.display = 'block';
